@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>CitiBank - Deposits</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: #0047AB;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logout-btn {
+            background: #d32f2f;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #b71c1c;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+        
+        .nav-menu {
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .nav-menu a {
+            display: block;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+        }
+        
+        .nav-menu a:hover, .nav-menu a.active {
+            background: #0047AB;
+            color: white;
+        }
+        
+        .main-content {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .page-header {
+            margin-bottom: 30px;
+        }
+        
+        .page-header h1 {
+            color: #0047AB;
+            margin-bottom: 10px;
+        }
+        
+        .deposit-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .deposit-card {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .deposit-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .deposit-card h3 {
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .deposit-card p {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        
+        .deposit-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .deposit-form.active {
+            display: block;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0047AB;
+        }
+        
+        .deposit-btn {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .deposit-btn:hover {
+            background: #45a049;
+        }
+        
+        .recent-deposits {
+            margin-top: 30px;
+        }
+        
+        .deposit-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        .deposit-table th,
+        .deposit-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .deposit-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #0047AB;
+        }
+        
+        .deposit-table tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .amount-positive {
+            color: #4caf50;
+            font-weight: 600;
+        }
+        
+        .status {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .status.completed {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+        
+        .status.pending {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .status.hold {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+        
+        /* Transaction Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0047AB;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-btn:hover {
+            color: #333;
+        }
+        
+        .transaction-details {
+            margin-bottom: 25px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .status-timeline {
+            margin-top: 25px;
+        }
+        
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #0047AB;
+            margin-bottom: 15px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #e0e0e0;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -22px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #e0e0e0;
+            border: 2px solid white;
+        }
+        
+        .timeline-item.completed::before {
+            background: #4caf50;
+        }
+        
+        .timeline-item.current::before {
+            background: #ff9800;
+            animation: pulse 2s infinite;
+        }
+        
+        .timeline-item.pending::before {
+            background: #e0e0e0;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 152, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0); }
+        }
+        
+        .timeline-content {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 3px solid #e0e0e0;
+        }
+        
+        .timeline-item.completed .timeline-content {
+            border-left-color: #4caf50;
+        }
+        
+        .timeline-item.current .timeline-content {
+            border-left-color: #ff9800;
+        }
+        
+        .timeline-status {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-time {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .timeline-description {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .transaction-row {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        
+        .transaction-row:hover {
+            background-color: #f0f8ff;
+        }
+        
+        /* Mobile Responsive Styles */
+        @media (max-width: 768px) {
+            html, body {
+                overflow-x: hidden;
+                width: 100%;
+                min-width: 320px;
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+                font-size: 14px;
+            }
+
+            .header {
+                padding: 10px 15px;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                background: #0047AB;
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .logo {
+                font-size: 18px;
+            }
+
+            .user-info {
+                display: none;
+            }
+
+            .hamburger-menu {
+                display: block;
+                position: fixed;
+                top: 15px;
+                right: 15px;
+                z-index: 1001;
+                background: none;
+                border: none;
+                color: white;
+                font-size: 24px;
+                cursor: pointer;
+            }
+
+            .sidebar {
+                position: fixed;
+                top: 0;
+                left: -280px;
+                width: 280px;
+                height: 100vh;
+                background: #f8f9fa;
+                transition: left 0.3s ease;
+                z-index: 999;
+                box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .sidebar.active {
+                left: 0;
+            }
+
+            .nav-menu {
+                padding: 60px 0 20px 0;
+                margin: 0;
+                display: block;
+            }
+
+            .nav-menu li {
+                margin: 0;
+                width: 100%;
+            }
+
+            .nav-menu a {
+                padding: 15px 20px;
+                font-size: 16px;
+                border-bottom: 1px solid #e0e0e0;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                margin-bottom: 20px;
+            }
+
+            .main-content {
+                margin: 60px 0 0 0;
+                padding: 15px;
+                min-height: calc(100vh - 60px);
+            }
+            
+            .page-title {
+                font-size: 24px;
+                margin-bottom: 20px;
+            }
+            
+            .deposit-methods {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-bottom: 20px;
+            }
+            
+            .deposit-method {
+                padding: 20px;
+            }
+            
+            .deposit-form {
+                padding: 20px;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .form-group {
+                width: 100%;
+            }
+            
+            .form-group input, .form-group select {
+                width: 100%;
+                padding: 12px;
+            }
+            
+            .submit-btn {
+                width: 100%;
+                padding: 15px;
+                font-size: 16px;
+            }
+            
+            .deposit-table {
+                font-size: 12px;
+            }
+            
+            .deposit-table th {
+                padding: 8px 3px;
+                font-size: 10px;
+            }
+            
+            .deposit-table td {
+                padding: 6px 3px;
+                font-size: 10px;
+            }
+            
+            .table-responsive {
+                margin: 0;
+                padding: 0 15px;
+            }
+            
+            .table-responsive table {
+                width: 100%;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                max-height: 90vh;
+            }
+            
+            .modal-title {
+                font-size: 18px;
+            }
+            
+            .timeline {
+                padding-left: 20px;
+            }
+            
+            .timeline-item::before {
+                left: -15px;
+                width: 12px;
+                height: 12px;
+            }
+            
+            .timeline-content {
+                padding: 8px 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .deposit-methods {
+                grid-template-columns: 1fr;
+            }
+            
+            .deposit-table {
+                font-size: 10px;
+            }
+            
+            .deposit-table th,
+            .deposit-table td {
+                padding: 4px 1px;
+                font-size: 8px;
+            }
+            
+            .deposit-table th:nth-child(3),
+            .deposit-table td:nth-child(3) {
+                display: none;
+            }
+        }
+        
+        /* Hide hamburger menu on desktop */
+        @media (min-width: 769px) {
+            .hamburger-menu {
+                display: none;
+            }
+        }
+        
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .table-responsive table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">CitiBank</div>
+        <div class="user-info">
+            <span id="username">Edwinacrops98</span>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+        <button class="hamburger-menu" onclick="toggleSidebar()">☰</button>
+    </header>
+    
+    <div class="container">
+        <div class="dashboard-grid">
+            <aside class="sidebar">
+                <nav>
+                    <ul class="nav-menu">
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="accounts.html">Accounts</a></li>
+                        <li><a href="transactions.html">Transactions</a></li>
+                        <li><a href="transfers.html">Transfers</a></li>
+                        <li><a href="deposits.html" class="active">Deposits</a></li>
+                        <li><a href="payments.html">Payments</a></li>
+                        <li><a href="cards.html">Cards</a></li>
+                        <li><a href="loans.html">Loans</a></li>
+                        <li><a href="investments.html">Investments</a></li>
+                        <li><a href="statements.html">Statements</a></li>
+                        <li><a href="settings.html">Settings</a></li>
+                    </ul>
+                </nav>
+            </aside>
+            
+            <main class="main-content">
+                <section class="page-header">
+                    <h1>Make a Deposit</h1>
+                    <p>Add funds to your accounts using various deposit methods</p>
+                </section>
+                
+                <section class="deposit-options">
+                    <div class="deposit-card" onclick="showDepositForm('check')">
+                        <h3>Deposit Check</h3>
+                        <p>Deposit a check by taking a photo or entering check details</p>
+                        <div>→</div>
+                    </div>
+                    <div class="deposit-card" onclick="showDepositForm('cash')">
+                        <h3>Cash Deposit</h3>
+                        <p>Deposit cash at participating CitiBank locations</p>
+                        <div>→</div>
+                    </div>
+                    <div class="deposit-card" onclick="showDepositForm('transfer')">
+                        <h3>External Transfer</h3>
+                        <p>Transfer funds from external bank accounts</p>
+                        <div>→</div>
+                    </div>
+                    <div class="deposit-card" onclick="showDepositForm('mobile')">
+                        <h3>Mobile Deposit</h3>
+                        <p>Deposit using mobile payment apps and services</p>
+                        <div>→</div>
+                    </div>
+                </section>
+                
+                <section id="checkDepositForm" class="deposit-form">
+                    <h2>Deposit Check</h2>
+                    <form id="depositForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="toAccount">Deposit to Account</label>
+                                <select id="toAccount" required>
+                                    <option value="">Select account</option>
+                                    <option value="checking">Premier Checking-4337</option>
+                                    <option value="savings">Savings Plus-4196</option>
+                                    <option value="cd">Certificate of Deposit-7035</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="amount">Amount</label>
+                                <input type="number" id="amount" placeholder="0.00" step="0.01" min="1" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="checkNumber">Check Number</label>
+                                <input type="text" id="checkNumber" placeholder="Enter check number">
+                            </div>
+                            <div class="form-group">
+                                <label for="date">Deposit Date</label>
+                                <input type="date" id="date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="description">Description (Optional)</label>
+                            <input type="text" id="description" placeholder="Enter deposit description">
+                        </div>
+                        
+                        <button type="submit" class="deposit-btn">Deposit Check</button>
+                    </form>
+                </section>
+                
+                <section id="cashDepositForm" class="deposit-form">
+                    <h2>Cash Deposit</h2>
+                    <form id="cashDepositForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="cashToAccount">Deposit to Account</label>
+                                <select id="cashToAccount" required>
+                                    <option value="">Select account</option>
+                                    <option value="checking">Premier Checking-4337</option>
+                                    <option value="savings">Savings Plus-4196</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="cashAmount">Amount</label>
+                                <input type="number" id="cashAmount" placeholder="0.00" step="0.01" min="1" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="cashDescription">Description (Optional)</label>
+                            <input type="text" id="cashDescription" placeholder="Enter deposit description">
+                        </div>
+                        
+                        <button type="submit" class="deposit-btn">Deposit Cash</button>
+                    </form>
+                </section>
+                
+                <section id="transferDepositForm" class="deposit-form">
+                    <h2>External Transfer Deposit</h2>
+                    <form id="transferDepositForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="transferToAccount">Deposit to Account</label>
+                                <select id="transferToAccount" required>
+                                    <option value="">Select account</option>
+                                    <option value="checking">Premier Checking-4337</option>
+                                    <option value="savings">Savings Plus-4196</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="transferAmount">Amount</label>
+                                <input type="number" id="transferAmount" placeholder="0.00" step="0.01" min="1" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group full-width">
+                            <label for="fromBank">From Bank</label>
+                            <input type="text" id="fromBank" placeholder="Enter source bank name" required>
+                        </div>
+                        
+                        <button type="submit" class="deposit-btn">Transfer Funds</button>
+                    </form>
+                </section>
+                
+                <section id="mobileDepositForm" class="deposit-form">
+                    <h2>Mobile Deposit</h2>
+                    <form id="mobileDepositForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mobileToAccount">Deposit to Account</label>
+                                <select id="mobileToAccount" required>
+                                    <option value="">Select account</option>
+                                    <option value="checking">Premier Checking-4337</option>
+                                    <option value="savings">Savings Plus-4196</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mobileAmount">Amount</label>
+                                <input type="number" id="mobileAmount" placeholder="0.00" step="0.01" min="1" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="mobileProvider">Payment Provider</label>
+                                <select id="mobileProvider" required>
+                                    <option value="">Select provider</option>
+                                    <option value="mtn">MTN Mobile Money</option>
+                                    <option value="telecel">Telecel Cash</option>
+                                    <option value="airteltigo">AirtelTigo Money</option>
+                                    <option value="card">Debit/Credit Card</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="mobileNumber">Phone Number</label>
+                                <input type="tel" id="mobileNumber" placeholder="Enter phone number">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="deposit-btn">Mobile Deposit</button>
+                    </form>
+                </section>
+                
+                <section class="recent-deposits">
+                    <h2>Recent Deposits</h2>
+                    <div class="table-responsive">
+                    <table class="deposit-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Account</th>
+                                <th>Method</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Deposits will be dynamically rendered -->
+                        </tbody>
+                    </table>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Transaction Detail Modal -->
+    <div id="transactionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Transaction Details</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div class="transaction-details">
+                <div class="detail-row">
+                    <span class="detail-label">Transaction ID:</span>
+                    <span class="detail-value" id="modalTransactionId">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Date:</span>
+                    <span class="detail-value" id="modalDate">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Description:</span>
+                    <span class="detail-value" id="modalDescription">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Account:</span>
+                    <span class="detail-value" id="modalAccount">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Category:</span>
+                    <span class="detail-value" id="modalCategory">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Amount:</span>
+                    <span class="detail-value" id="modalAmount">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Balance:</span>
+                    <span class="detail-value" id="modalBalance">-</span>
+                </div>
+                <div class="detail-row">
+                    <span class="detail-label">Status:</span>
+                    <span class="detail-value" id="modalStatus">-</span>
+                </div>
+            </div>
+            
+            <div class="status-timeline">
+                <h3 class="timeline-title">Transaction Progress</h3>
+                <div class="timeline" id="statusTimeline">
+                    <!-- Timeline items will be dynamically generated -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Transaction Management System
+        class TransactionManager {
+            constructor() {
+                this.initializeTransactions();
+            }
+            
+            initializeTransactions() {
+                if (!localStorage.getItem('citiTransactions')) {
+                    // Initialize with default transactions including deposits
+                    const defaultTransactions = [
+                        {
+                            id: 1,
+                            date: '2026-01-08',
+                            description: 'Investment Dividend Payment - Q4 2025',
+                            account: 'Wealth Management-8921',
+                            category: 'Income',
+                            amount: 125000.00,
+                            balance: 11374828.78,
+                            status: 'completed',
+                            type: 'income'
+                        },
+                        {
+                            id: 2,
+                            date: '2026-01-07',
+                            description: 'Real Estate Sale Proceeds - Manhattan Property',
+                            account: 'Premier Checking-4337',
+                            category: 'Income',
+                            amount: 2450000.00,
+                            balance: 2847392.45,
+                            status: 'completed',
+                            type: 'income'
+                        },
+                        {
+                            id: 3,
+                            date: '2026-01-06',
+                            description: 'Business Consulting Revenue - Tech Corp',
+                            account: 'Premier Checking-4337',
+                            category: 'Income',
+                            amount: 85000.00,
+                            balance: 2722392.45,
+                            status: 'completed',
+                            type: 'income'
+                        },
+                        {
+                            id: 4,
+                            date: '2026-01-05',
+                            description: 'Check Deposit - Payroll Check #1234',
+                            account: 'Premier Checking-4337',
+                            category: 'Deposit',
+                            amount: 15000.00,
+                            balance: 2747392.45,
+                            status: 'completed',
+                            type: 'deposit'
+                        },
+                        {
+                            id: 5,
+                            date: '2026-01-04',
+                            description: 'Mobile Money Deposit - MTN',
+                            account: 'Savings Plus-4196',
+                            category: 'Deposit',
+                            amount: 2500.00,
+                            balance: 9780833.77,
+                            status: 'completed',
+                            type: 'deposit'
+                        },
+                        {
+                            id: 6,
+                            date: '2026-01-08',
+                            description: 'Premier Checking-4337 to Savings Plus-4196',
+                            account: 'Premier Checking-4337',
+                            category: 'Transfer',
+                            amount: -500000.00,
+                            balance: 2347392.45,
+                            status: 'completed',
+                            type: 'transfer'
+                        },
+                        {
+                            id: 7,
+                            date: '2026-01-05',
+                            description: 'Savings Plus-4196 to Wealth Management-8921',
+                            account: 'Savings Plus-4196',
+                            category: 'Transfer',
+                            amount: -250000.00,
+                            balance: 9530833.77,
+                            status: 'completed',
+                            type: 'transfer'
+                        },
+                        {
+                            id: 8,
+                            date: '2026-01-03',
+                            description: 'Premier Checking-4337 to External Account',
+                            account: 'Premier Checking-4337',
+                            category: 'Transfer',
+                            amount: -75000.00,
+                            balance: 2422392.45,
+                            status: 'completed',
+                            type: 'transfer'
+                        },
+                        {
+                            id: 9,
+                            date: '2026-01-01',
+                            description: 'Certificate of Deposit-7035 to Premier Checking-4337',
+                            account: 'Certificate of Deposit-7035',
+                            category: 'Transfer',
+                            amount: 100000.00,
+                            balance: 8556234.12,
+                            status: 'completed',
+                            type: 'transfer'
+                        },
+                        {
+                            id: 10,
+                            date: '2025-12-28',
+                            description: 'Premier Checking-4337 to External Account',
+                            account: 'Premier Checking-4337',
+                            category: 'Transfer',
+                            amount: -25000.00,
+                            balance: 2447392.45,
+                            status: 'completed',
+                            type: 'transfer'
+                        },
+                        {
+                            id: 6,
+                            date: '2026-01-03',
+                            description: 'Cash Deposit - Branch Location',
+                            account: 'Premier Checking-4337',
+                            category: 'Deposit',
+                            amount: 5000.00,
+                            balance: 2732392.45,
+                            status: 'completed',
+                            type: 'deposit'
+                        }
+                    ];
+                    localStorage.setItem('citiTransactions', JSON.stringify(defaultTransactions));
+                }
+            }
+            
+            addTransaction(transaction) {
+                const transactions = this.getTransactions();
+                transaction.id = Date.now();
+                transactions.unshift(transaction);
+                localStorage.setItem('citiTransactions', JSON.stringify(transactions));
+                return transaction;
+            }
+            
+            getTransactions() {
+                const transactions = localStorage.getItem('citiTransactions');
+                return transactions ? JSON.parse(transactions) : [];
+            }
+            
+            getDeposits() {
+                const transactions = this.getTransactions();
+                return transactions.filter(t => t.type === 'deposit');
+            }
+            
+            updateTransactionStatus(transactionId, newStatus) {
+                const transactions = this.getTransactions();
+                const transaction = transactions.find(t => t.id === transactionId);
+                if (transaction) {
+                    transaction.status = newStatus;
+                    localStorage.setItem('citiTransactions', JSON.stringify(transactions));
+                }
+            }
+        }
+        
+        const transactionManager = new TransactionManager();
+        
+        // Show specific deposit form
+        function showDepositForm(type) {
+            // Hide all forms
+            document.querySelectorAll('.deposit-form').forEach(form => {
+                form.classList.remove('active');
+            });
+            
+            // Show selected form
+            const formId = type + 'DepositForm';
+            const form = document.getElementById(formId);
+            if (form) {
+                form.classList.add('active');
+            }
+        }
+        
+        // Function to render deposits
+        function renderDeposits() {
+            const tbody = document.querySelector('.deposit-table tbody');
+            const deposits = transactionManager.getDeposits();
+            
+            tbody.innerHTML = '';
+            
+            deposits.forEach(deposit => {
+                const row = document.createElement('tr');
+                const formattedDate = new Date(deposit.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+                const formattedAmount = `+$${deposit.amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+                
+                row.innerHTML = `
+                    <td>${formattedDate}</td>
+                    <td>${deposit.description}</td>
+                    <td>${deposit.account}</td>
+                    <td class="amount-positive">${formattedAmount}</td>
+                    <td><span class="status ${deposit.status}">${deposit.status.charAt(0).toUpperCase() + deposit.status.slice(1)}</span></td>
+                `;
+                
+                tbody.appendChild(row);
+            });
+        }
+        
+        // Handle check deposit form
+        document.getElementById('depositForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const toAccount = document.getElementById('toAccount').value;
+            const amount = document.getElementById('amount').value;
+            const date = document.getElementById('date').value;
+            const checkNumber = document.getElementById('checkNumber').value;
+            const description = document.getElementById('description').value || `Check Deposit - Check #${checkNumber}`;
+            
+            const transaction = {
+                date: date,
+                description: description,
+                account: getAccountDisplayName(toAccount),
+                category: 'Deposit',
+                amount: parseFloat(amount),
+                balance: 2847392.45, // Would calculate actual balance
+                status: 'hold',
+                type: 'deposit'
+            };
+            
+            transactionManager.addTransaction(transaction);
+            
+            alert(`Check deposit of $${parseFloat(amount).toLocaleString()} initiated and is currently on hold.`);
+            
+            this.reset();
+            const dateInput = document.getElementById('date');
+            dateInput.valueAsDate = new Date();
+            
+            renderDeposits();
+        });
+        
+        // Handle cash deposit form
+        document.getElementById('cashDepositForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const toAccount = document.getElementById('cashToAccount').value;
+            const amount = document.getElementById('cashAmount').value;
+            const description = document.getElementById('cashDescription').value || 'Cash Deposit - Branch Location';
+            
+            const transaction = {
+                date: new Date().toISOString().split('T')[0],
+                description: description,
+                account: getAccountDisplayName(toAccount),
+                category: 'Deposit',
+                amount: parseFloat(amount),
+                balance: 2847392.45,
+                status: 'completed',
+                type: 'deposit'
+            };
+            
+            transactionManager.addTransaction(transaction);
+            
+            alert(`Cash deposit of $${parseFloat(amount).toLocaleString()} completed successfully.`);
+            
+            this.reset();
+            renderDeposits();
+        });
+        
+        // Handle transfer deposit form
+        document.getElementById('transferDepositForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const toAccount = document.getElementById('transferToAccount').value;
+            const amount = document.getElementById('transferAmount').value;
+            const fromBank = document.getElementById('fromBank').value;
+            
+            const transaction = {
+                date: new Date().toISOString().split('T')[0],
+                description: `External Transfer from ${fromBank}`,
+                account: getAccountDisplayName(toAccount),
+                category: 'Deposit',
+                amount: parseFloat(amount),
+                balance: 2847392.45,
+                status: 'hold',
+                type: 'deposit'
+            };
+            
+            transactionManager.addTransaction(transaction);
+            
+            alert(`External transfer of $${parseFloat(amount).toLocaleString()} initiated and is currently on hold.`);
+            
+            this.reset();
+            renderDeposits();
+        });
+        
+        // Handle mobile deposit form
+        document.getElementById('mobileDepositForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const toAccount = document.getElementById('mobileToAccount').value;
+            const amount = document.getElementById('mobileAmount').value;
+            const provider = document.getElementById('mobileProvider').value;
+            const phoneNumber = document.getElementById('mobileNumber').value;
+            
+            const providerNames = {
+                'mtn': 'MTN Mobile Money',
+                'telecel': 'Telecel Cash',
+                'airteltigo': 'AirtelTigo Money',
+                'card': 'Debit/Credit Card'
+            };
+            
+            const transaction = {
+                date: new Date().toISOString().split('T')[0],
+                description: `Mobile Deposit - ${providerNames[provider]}`,
+                account: getAccountDisplayName(toAccount),
+                category: 'Deposit',
+                amount: parseFloat(amount),
+                balance: 2847392.45,
+                status: 'completed',
+                type: 'deposit'
+            };
+            
+            transactionManager.addTransaction(transaction);
+            
+            alert(`Mobile deposit of $${parseFloat(amount).toLocaleString()} completed successfully.`);
+            
+            this.reset();
+            renderDeposits();
+        });
+        
+        function getAccountDisplayName(accountValue) {
+            const accounts = {
+                'checking': 'Premier Checking-4337',
+                'savings': 'Savings Plus-4196',
+                'cd': 'Certificate of Deposit-7035'
+            };
+            return accounts[accountValue] || accountValue;
+        }
+        
+        // Function to show transaction details modal
+        function showTransactionDetails(transactionId) {
+            const transaction = transactionManager.getTransactionById(transactionId);
+            if (!transaction) return;
+            
+            // Populate modal with transaction details
+            document.getElementById('modalTransactionId').textContent = `#${transaction.id}`;
+            document.getElementById('modalDate').textContent = new Date(transaction.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+            document.getElementById('modalDescription').textContent = transaction.description;
+            document.getElementById('modalAccount').textContent = transaction.account;
+            document.getElementById('modalCategory').textContent = transaction.category;
+            
+            const amountClass = transaction.amount >= 0 ? 'amount-positive' : 'amount-negative';
+            const amountSign = transaction.amount >= 0 ? '+' : '';
+            const formattedAmount = `${amountSign}$${Math.abs(transaction.amount).toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            
+            const amountElement = document.getElementById('modalAmount');
+            amountElement.textContent = formattedAmount;
+            amountElement.className = `detail-value ${amountClass}`;
+            
+            document.getElementById('modalBalance').textContent = `$${transaction.balance.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+            
+            const statusElement = document.getElementById('modalStatus');
+            statusElement.textContent = transaction.status.charAt(0).toUpperCase() + transaction.status.slice(1);
+            statusElement.className = `detail-value status ${transaction.status}`;
+            
+            // Render status timeline
+            renderStatusTimeline(transaction);
+            
+            // Show modal
+            document.getElementById('transactionModal').classList.add('active');
+        }
+        
+        // Function to render status timeline
+        function renderStatusTimeline(transaction) {
+            const timeline = document.getElementById('statusTimeline');
+            timeline.innerHTML = '';
+            
+            // Create status history based on current status (static)
+            const statusHistory = [];
+            
+            // Always start with loading
+            statusHistory.push({
+                status: 'loading',
+                timestamp: transaction.date,
+                description: 'Transaction initiated and being processed'
+            });
+            
+            // Add status progression based on current status
+            if (transaction.status === 'processing') {
+                statusHistory.push({
+                    status: 'processing',
+                    timestamp: new Date(new Date(transaction.date).getTime() + 5 * 60000).toISOString(),
+                    description: 'Transaction is under review and verification'
+                });
+            } else if (transaction.status === 'verified') {
+                statusHistory.push({
+                    status: 'processing',
+                    timestamp: new Date(new Date(transaction.date).getTime() + 5 * 60000).toISOString(),
+                    description: 'Transaction is under review and verification'
+                });
+                statusHistory.push({
+                    status: 'verified',
+                    timestamp: new Date(new Date(transaction.date).getTime() + 15 * 60000).toISOString(),
+                    description: 'Transaction verified and approved'
+                });
+            } else if (transaction.status === 'delivered' || transaction.status === 'completed') {
+                statusHistory.push({
+                    status: 'processing',
+                    timestamp: new Date(new Date(transaction.date).getTime() + 5 * 60000).toISOString(),
+                    description: 'Transaction is under review and verification'
+                });
+                statusHistory.push({
+                    status: 'verified',
+                    timestamp: new Date(new Date(transaction.date).getTime() + 15 * 60000).toISOString(),
+                    description: 'Transaction verified and approved'
+                });
+                statusHistory.push({
+                    status: 'delivered',
+                    timestamp: new Date(new Date(transaction.date).getTime() + 30 * 60000).toISOString(),
+                    description: 'Transaction completed and funds delivered'
+                });
+            }
+            // For 'hold' status, only show loading (stays at hold)
+            
+            // Render timeline items
+            statusHistory.forEach((statusItem, index) => {
+                const timelineItem = document.createElement('div');
+                
+                // Determine timeline item state
+                let itemClass = 'timeline-item';
+                if (statusItem.status === 'delivered' || statusItem.status === 'completed') {
+                    itemClass += ' completed';
+                } else if (statusItem.status === transaction.status && index === statusHistory.length - 1) {
+                    itemClass += ' current';
+                } else if (index < statusHistory.length - 1) {
+                    itemClass += ' completed';
+                } else {
+                    itemClass += ' pending';
+                }
+                
+                timelineItem.className = itemClass;
+                
+                const formattedTime = new Date(statusItem.timestamp).toLocaleString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                });
+                
+                timelineItem.innerHTML = `
+                    <div class="timeline-content">
+                        <div class="timeline-status">${statusItem.status.charAt(0).toUpperCase() + statusItem.status.slice(1)}</div>
+                        <div class="timeline-time">${formattedTime}</div>
+                        <div class="timeline-description">${statusItem.description}</div>
+                    </div>
+                `;
+                
+                timeline.appendChild(timelineItem);
+            });
+        }
+        
+        // Function to close modal
+        function closeModal() {
+            document.getElementById('transactionModal').classList.remove('active');
+        }
+        
+        // Add click handlers to deposit table rows
+        function addDepositClickHandlers() {
+            const depositRows = document.querySelectorAll('.deposit-table tbody tr');
+            depositRows.forEach((row, index) => {
+                row.className = 'transaction-row';
+                row.onclick = () => {
+                    // Create a mock transaction ID for existing static rows
+                    const mockTransactionId = 2000 + index;
+                    showTransactionDetails(mockTransactionId);
+                };
+            });
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('transactionModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+        
+        // Mobile sidebar functionality
+        function toggleSidebar() {
+            const sidebar = document.querySelector('.sidebar');
+            sidebar.classList.toggle('active');
+        }
+        
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(event) {
+            const sidebar = document.querySelector('.sidebar');
+            const hamburger = document.querySelector('.hamburger-menu');
+            
+            if (window.innerWidth <= 768 && 
+                !sidebar.contains(event.target) && 
+                !hamburger.contains(event.target) && 
+                sidebar.classList.contains('active')) {
+                sidebar.classList.remove('active');
+            }
+        });
+        
+        // Close sidebar when window is resized to desktop
+        window.addEventListener('resize', function() {
+            const sidebar = document.querySelector('.sidebar');
+            if (window.innerWidth > 768) {
+                sidebar.classList.remove('active');
+            }
+        });
+        
+        // Check if user is logged in
+        window.addEventListener('load', function() {
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn');
+            const username = sessionStorage.getItem('username');
+            
+            if (!isLoggedIn) {
+                window.location.href = 'index.html';
+                return;
+            }
+            
+            // Update username
+            const usernameElement = document.getElementById('username');
+            if (usernameElement && username) {
+                usernameElement.textContent = username;
+            }
+            
+            // Set today's date as default for check deposit
+            const dateInput = document.getElementById('date');
+            if (dateInput) {
+                dateInput.valueAsDate = new Date();
+            }
+            
+            // Load and display deposits
+            renderDeposits();
+            
+            // Add click handlers to deposit table rows
+            addDepositClickHandlers();
+        });
+        
+        function logout() {
+            sessionStorage.removeItem('isLoggedIn');
+            sessionStorage.removeItem('username');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

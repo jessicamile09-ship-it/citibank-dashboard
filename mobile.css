@@ -1,0 +1,216 @@
+/* Mobile Responsive Styles for CitiBank Pages */
+
+/* Base mobile styles */
+@media (max-width: 768px) {
+    body {
+        font-size: 14px;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        padding: 10px !important;
+    }
+
+    .header {
+        padding: 10px 15px !important;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 20px !important;
+    }
+
+    .user-info {
+        font-size: 14px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+        margin-top: 10px !important;
+    }
+
+    .sidebar {
+        padding: 15px !important;
+        order: 2;
+    }
+
+    .main-content {
+        padding: 20px !important;
+        order: 1;
+    }
+
+    .nav-menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .nav-menu li {
+        margin-bottom: 5px !important;
+        flex: 1 1 calc(50% - 5px);
+        min-width: 120px;
+    }
+
+    .nav-menu a {
+        padding: 10px 8px !important;
+        font-size: 14px;
+    }
+
+    .page-header h1 {
+        font-size: 24px !important;
+    }
+
+    .welcome-section {
+        margin-bottom: 20px !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 15px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .stat-card {
+        padding: 15px !important;
+    }
+
+    .stat-value {
+        font-size: 20px !important;
+    }
+
+    .account-cards {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .account-card {
+        padding: 15px !important;
+    }
+
+    .account-balance {
+        font-size: 24px !important;
+        margin-bottom: 15px !important;
+    }
+
+    .quick-actions {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .action-btn {
+        padding: 12px !important;
+        font-size: 14px !important;
+    }
+
+    .transaction-table {
+        font-size: 12px;
+    }
+
+    .transaction-table th,
+    .transaction-table td {
+        padding: 8px 4px !important;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    .filters {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filter-group {
+        width: 100%;
+    }
+}
+
+/* Extra small mobile styles */
+@media (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+    }
+
+    .stat-value {
+        font-size: 18px !important;
+    }
+
+    .transaction-table {
+        font-size: 11px;
+    }
+
+    .transaction-table th,
+    .transaction-table td {
+        padding: 6px 2px !important;
+    }
+
+    .transaction-table th:nth-child(3),
+    .transaction-table td:nth-child(3) {
+        display: none;
+    }
+
+    .page-header h1 {
+        font-size: 20px !important;
+    }
+
+    .account-balance {
+        font-size: 20px !important;
+    }
+
+    .action-btn {
+        padding: 10px !important;
+        font-size: 13px !important;
+    }
+
+    .cards-grid,
+    .loans-grid,
+    .holdings-grid {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+
+    .payment-options {
+        grid-template-columns: 1fr !important;
+    }
+
+    .summary-grid,
+    .rewards-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+    }
+
+    .summary-value,
+    .reward-value {
+        font-size: 20px !important;
+    }
+}
+
+/* Tablet styles */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+        padding: 15px !important;
+    }
+
+    .dashboard-grid {
+        gap: 15px !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .account-cards {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    .quick-actions {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
